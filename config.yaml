@@ -1,0 +1,71 @@
+# ── Stock Alert Bot configuration ──────────────────────────────
+# Edit this file to change what the bot watches and how it decides.
+# Alerts only: the bot never places trades.
+
+holdings:            # stocks you own (update after you buy or sell)
+  ANT:  {name: Anthropic, shares: 3.44757, avg_cost: 87.02}
+  AMD:  {name: Advanced Micro Devices, shares: 0.49685, avg_cost: 201.27}
+
+watchlist:           # stocks you follow
+  RGTI: Rigetti Computing
+  QBTS: D-Wave Quantum
+  IONQ: IonQ
+  RKLB: Rocket Lab
+  PLTR: Palantir
+  TSLA: Tesla
+  SOFI: SoFi
+  NBIS: Nebius
+  SLB:  SLB
+  XOM:  ExxonMobil
+  DVN:  Devon Energy
+  HAL:  Halliburton
+  NOC:  Northrop Grumman
+  NVDA: NVIDIA
+  HIMS: Hims & Hers
+  COP:  ConocoPhillips
+  IBM:  IBM
+  CEG:  Constellation Energy
+  CVX:  Chevron
+  META: Meta
+  BLK:  BlackRock
+  JPM:  JPMorgan Chase
+  AFRM: Affirm
+  TSM:  TSMC
+
+market_indexes:      # used for the market recap
+  SPY: S&P 500
+  QQQ: Nasdaq 100
+  DIA: Dow
+  IWM: Russell 2000
+  "^VIX": VIX (fear index)
+
+# When pushes go out (US Eastern time, weekdays). One push per slot.
+schedule:
+  open:   "09:50"    # signals after the first 20 min of trading
+  midday: "12:45"    # midday check
+  close:  "16:10"    # market recap + signals + what's ahead
+  slot_window_minutes: 75   # GitHub's scheduler can run late; how late a slot may still send
+  urgent_alerts_per_day: 1  # extra push between slots, only for stop-loss / huge moves
+
+# Suggested dollar amounts for buy alerts, by signal strength
+buy_sizing:
+  score_2: 25
+  score_3: 50
+  score_4: 75
+  score_5_plus: 100
+  very_strong: 150          # score >= 7
+  max_position_value: 1500  # no buy suggestions once a position is worth this much
+
+rules:
+  stop_loss_pct: 15              # sell alert if a holding falls this far below your cost
+  trailing_atr_mult: 3.0         # sell alert if price drops 3x ATR below its 20-day high
+  take_profit_tiers: [50, 100, 200, 300]   # % gains; suggest trimming 20% at each, once
+  trim_fraction: 0.20
+  rsi_overbought: 75
+  rsi_oversold: 30
+  big_move_pct: 8                # daily move that counts as "big"
+  urgent_move_pct: 12            # holding move that triggers an urgent push
+  breakout_volume_ratio: 1.5     # volume vs 20-day average needed for a breakout
+  earnings_warning_days: 3
+  min_score_to_alert: 2          # ignore weak, single signals
+  cooldown_days: 3               # don't repeat the same signal for a stock within this many days
